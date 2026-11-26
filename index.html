@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REQUISITA | Fatec Taquaritinga</title>
+  <style>
+    :root {
+      --vermelho: #a71916;
+      --vermelho-escuro: #86120f;
+      --vermelho-claro: #f8e9e7;
+      --verde: #4c7c43;
+      --verde-escuro: #3c6836;
+      --verde-claro: #e0efd9;
+      --verde-borda: #c9dfbf;
+      --verde-texto: #3e6b38;
+      --azul: #1769aa;
+      --fundo: #f4f6f4;
+      --branco: #fff;
+      --texto: #263238;
+      --suave: #66746c;
+      --borda: #d7dedb;
+      --linha: #e6ebe6;
+      --sombra: 0 1px 2px rgba(40, 55, 45, .06), 0 2px 8px rgba(40, 55, 45, .06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--azul);
+      outline-offset: 2px;
+    }
+
+    .masthead {
+      color: var(--branco);
+      background: var(--vermelho);
+      border-bottom: 4px solid var(--vermelho-escuro);
+    }
+
+    .masthead-inner {
+      max-width: 1600px;
+      min-height: 104px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 76px;
+      height: 58px;
+      padding: 4px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .brand-fallback {
+      display: grid;
+      place-items: center;
+      color: var(--vermelho);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: clamp(23px, 3vw, 34px);
+      font-weight: 400;
+      letter-spacing: .5px;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0;
+      color: #f5d9d7;
+      font-size: 13px;
+    }
+
+    .institution-label {
+      text-align: right;
+      line-height: 1.45;
+      color: #f8e5e4;
+      font-size: 12px;
+    }
+
+    .institution-label strong {
+      display: block;
+      color: #fff;
+      font-size: 15px;
+      letter-spacing: .3px;
+    }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      color: #fff;
+      background: var(--vermelho-escuro);
+      border-bottom: 1px solid #720e0c;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+    }
+
+    .nav-inner {
+      max-width: 1600px;
+      min-height: 46px;
+      margin: auto;
+      padding: 0 10px;
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+    }
+
+    .nav-button {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      color: #f7e8e6;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid rgba(255, 255, 255, .12);
+      border-top: 3px solid transparent;
+      font-size: 12px;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .nav-button:first-child {
+      border-left: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .nav-button:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .nav-button.active {
+      color: var(--vermelho-escuro);
+      background: #fff;
+      border-top-color: #f3c2bd;
+      font-weight: 700;
+    }
+
+    .nav-spacer {
+      flex: 1;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 6px 0 14px;
+      color: #f7e8e6;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .nav-user select {
+      padding: 5px 8px;
+      color: #fff;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .nav-user option {
+      color: var(--texto);
+    }
+
+    .page {
+      max-width: 1600px;
+      margin: auto;
+      padding: 14px 20px 28px;
+    }
+
+    .breadcrumb {
+      margin: 0 0 14px;
+      color: #738078;
+      font-size: 12px;
+    }
+
+    .breadcrumb strong {
+      color: var(--vermelho-escuro);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(200px, .8fr) minmax(300px, 2fr) minmax(220px, .9fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+      align-content: start;
+    }
+
+    .panel {
+      min-width: 0;
+      overflow: hidden;
+      background: var(--branco);
+      border: 1px solid var(--verde-borda);
+      border-radius: 4px;
+      box-shadow: var(--sombra);
+    }
+
+    .panel-head {
+      min-height: 43px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--verde-texto);
+      background: var(--verde-claro);
+      border-bottom: 1px solid var(--verde-borda);
+      font-size: 14px;
+    }
+
+    .panel-head strong {
+      font-weight: 700;
+    }
+
+    .panel-head small {
+      color: #66805d;
+      font-size: 11px;
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    .panel-foot {
+      padding: 9px 14px;
+      color: #627064;
+      background: #f7f8f6;
+      border-top: 1px solid #e0e5df;
+      font-size: 11px;
+    }
+
+    .count {
+      min-width: 22px;
+      padding: 2px 7px;
+      color: #fff;
+      background: var(--verde);
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .profile-list {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .profile-option {
+      display: grid;
+      gap: 2px;
+      padding: 9px 11px;
+      color: var(--texto);
+      text-align: left;
+      background: #fbfcfa;
+      border: 1px solid #dce4da;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .profile-option small {
+      color: var(--suave);
+      font-size: 11px;
+    }
+
+    .profile-option:hover {
+      border-color: #9ab78f;
+    }
+
+    .profile-option.active {
+      background: #eef6ea;
+      border-color: var(--verde);
+      box-shadow: inset 3px 0 0 var(--verde);
+      font-weight: 700;
+    }
+
+    .muted {
+      margin: 0 0 12px;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    .side-info {
+      display: grid;
+    }
+
+    .side-info-row {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e7e2;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .side-info-row:last-child {
+      border-bottom: 0;
+    }
+
+    .side-info-row strong {
+      color: #47584b;
+    }
+
+    .welcome {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background: #fff;
+      border: 1px solid var(--verde-borda);
+      border-left: 4px solid var(--vermelho);
+      border-radius: 4px;
+      box-shadow: var(--sombra);
+    }
+
+    .welcome h2 {
+      margin: 0;
+      color: #34483a;
+      font-size: 19px;
+    }
+
+    .welcome p {
+      margin: 4px 0 0;
+      color: var(--suave);
+      font-size: 13px;
+    }
+
+    .pending-list {
+      display: grid;
+    }
+
+    .pending-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      color: var(--texto);
+      text-align: left;
+      background: #fff;
+      border: 0;
+      border-bottom: 1px solid var(--linha);
+      font-size: 13px;
+    }
+
+    .pending-item:last-child {
+      border-bottom: 0;
+    }
+
+    .pending-item:hover {
+      background: #f7fbf5;
+    }
+
+    .pending-item .next {
+      color: var(--azul);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pending-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quick-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quick-action {
+      padding: 10px 12px;
+      color: var(--azul);
+      text-align: left;
+      background: #fbfcfa;
+      border: 1px solid #dce4da;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .quick-action:hover {
+      background: #f3f8f0;
+      border-color: #9ab78f;
+    }
+
+    .calendar-list {
+      display: grid;
+    }
+
+    .calendar-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 2px;
+      border-bottom: 1px solid #e8ece8;
+      font-size: 12px;
+    }
+
+    .calendar-item:last-child {
+      border-bottom: 0;
+    }
+
+    .calendar-event {
+      color: #3e4b42;
+      line-height: 1.4;
+    }
+
+    .calendar-date {
+      padding: 3px 8px;
+      color: #fff;
+      background: #818783;
+      border-radius: 12px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat {
+      padding: 13px 14px;
+      color: inherit;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--verde-borda);
+      border-radius: 4px;
+      box-shadow: var(--sombra);
+    }
+
+    .stat:hover {
+      border-color: #9ab78f;
+      background: #fbfdf9;
+    }
+
+    .stat-label {
+      color: #617266;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    .stat-number {
+      margin-top: 6px;
+      color: #3f6b39;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .stat:nth-child(2) .stat-number {
+      color: #b56a18;
+    }
+
+    .stat:nth-child(3) .stat-number {
+      color: var(--azul);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+    }
+
+    th {
+      padding: 10px 12px;
+      color: #68766b;
+      background: #f6f8f5;
+      border-bottom: 1px solid #dce3dc;
+      font-size: 11px;
+      letter-spacing: .4px;
+      text-align: left;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 12px;
+      color: #3e4b42;
+      border-bottom: 1px solid #e8ece8;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #fbfdf9;
+    }
+
+    tr[data-open] {
+      cursor: pointer;
+    }
+
+    tr[data-open]:hover td {
+      background: #f3f8f0;
+    }
+
+    .hide-requester .col-requester {
+      display: none;
+    }
+
+    .protocol {
+      color: var(--azul);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .empty {
+      padding: 26px 14px;
+      color: var(--suave);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-wait { color: #4f5f68; background: #e8edf0; }
+    .badge-analysis { color: #8a5612; background: #fff0d6; }
+    .badge-more { color: #a5470f; background: #fde6d4; }
+    .badge-progress { color: #245f90; background: #e2eefa; }
+    .badge-done { color: #3d6c3b; background: #e2f1e0; }
+    .badge-closed { color: #fff; background: #4c7c43; }
+    .badge-denied { color: #a71916; background: #f8e3e1; }
+    .badge-cancel { color: #61686d; background: #eceeef; }
+    .badge-active { color: #3d6c3b; background: #e2f1e0; }
+    .badge-inactive { color: #61686d; background: #eceeef; }
+
+    .tone-wait { --tone: #7d8b93; }
+    .tone-analysis { --tone: #d79a2b; }
+    .tone-more { --tone: #d3712b; }
+    .tone-progress { --tone: #2f7dc0; }
+    .tone-done { --tone: #5c9a55; }
+    .tone-closed { --tone: #3c6836; }
+    .tone-denied { --tone: #a71916; }
+    .tone-cancel { --tone: #9aa1a6; }
+
+    .notice {
+      padding: 11px 13px;
+      color: #6b552a;
+      background: #fff8e9;
+      border-left: 3px solid #dfaa42;
+      border-radius: 0 3px 3px 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .page-heading h1 {
+      margin: 0;
+      color: #3c5141;
+      font-size: 22px;
+    }
+
+    .page-heading p {
+      margin: 4px 0 0;
+      color: var(--suave);
+      font-size: 13px;
+    }
+
+    .heading-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .button {
+      padding: 8px 12px;
+      color: #3c5141;
+      background: #fff;
+      border: 1px solid #cbd5ce;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      background: #f3f7f1;
+    }
+
+    .button-primary {
+      color: #fff;
+      background: var(--verde);
+      border-color: var(--verde);
+    }
+
+    .button-primary:hover {
+      background: var(--verde-escuro);
+    }
+
+    .button-danger {
+      color: #fff;
+      background: var(--vermelho);
+      border-color: var(--vermelho);
+    }
+
+    .button-danger:hover {
+      background: var(--vermelho-escuro);
+    }
+
+    .button-ghost-danger {
+      color: var(--vermelho);
+      border-color: #e6b8b3;
+    }
+
+    .button-ghost-danger:hover {
+      background: var(--vermelho-claro);
+    }
+
+    .button-small {
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    .button.selected {
+      color: var(--azul);
+      background: #eef5fc;
+      border-color: var(--azul);
+    }
+
+    .button-ghost-danger.selected {
+      color: var(--vermelho);
+      background: var(--vermelho-claro);
+      border-color: var(--vermelho);
+    }
+
+    .form-panel {
+      max-width: 1000px;
+    }
+
+    .form-section {
+      padding: 16px;
+      border-bottom: 1px solid #e5eae4;
+    }
+
+    .form-section-title {
+      margin-bottom: 4px;
+      color: #456b3e;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .form-hint {
+      margin-bottom: 12px;
+      color: #78847b;
+      font-size: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+      align-content: start;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #536257;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea,
+    .toolbar input,
+    .toolbar select {
+      width: 100%;
+      padding: 8px 10px;
+      color: #34443a;
+      background: #fff;
+      border: 1px solid #cbd5ce;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .toolbar input:focus,
+    .toolbar select:focus {
+      border-color: #8fb184;
+      outline: 2px solid #dcebd5;
+      outline-offset: 0;
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .form-footer {
+      padding: 13px 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f7f8f6;
+      border-top: 1px solid #e0e5df;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .toolbar select {
+      width: auto;
+      min-width: 150px;
+    }
+
+    .toolbar-date {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    .toolbar-date input {
+      width: auto;
+    }
+
+    .report-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .report-card {
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--verde-borda);
+      border-radius: 4px;
+      box-shadow: var(--sombra);
+    }
+
+    .report-card small {
+      color: #657267;
+      font-size: 12px;
+    }
+
+    .report-card strong {
+      display: block;
+      margin-top: 6px;
+      color: #47723f;
+      font-size: 24px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 46%) 1fr 28px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 10px;
+      overflow: hidden;
+      background: #eef2ee;
+      border-radius: 5px;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      background: var(--tone, var(--verde));
+      border-radius: 5px;
+    }
+
+    .bar-row strong {
+      text-align: right;
+    }
+
+    .stepper-wrap {
+      margin-bottom: 14px;
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--verde-borda);
+      border-radius: 4px;
+      box-shadow: var(--sombra);
+    }
+
+    .stepper {
+      min-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 16px 8px 14px;
+      margin: 0;
+      list-style: none;
+    }
+
+    .step {
+      position: relative;
+      color: #8a958d;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: -50%;
+      width: 100%;
+      height: 2px;
+      background: #e1e7e1;
+    }
+
+    .step:first-child::after {
+      display: none;
+    }
+
+    .step-dot {
+      position: relative;
+      z-index: 1;
+      width: 26px;
+      height: 26px;
+      margin: 0 auto 7px;
+      display: grid;
+      place-items: center;
+      color: #7b877e;
+      background: #e6ebe6;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step.done,
+    .step.current {
+      color: #34483a;
+    }
+
+    .step.done::after,
+    .step.current::after,
+    .step.stopped::after,
+    .step.skip::after {
+      background: var(--verde);
+    }
+
+    .step.done .step-dot {
+      color: #fff;
+      background: var(--verde);
+    }
+
+    .step.current .step-dot {
+      color: var(--azul);
+      background: #fff;
+      border-color: var(--azul);
+    }
+
+    .step.current {
+      color: var(--azul);
+      font-weight: 700;
+    }
+
+    .step.skip .step-dot {
+      background: #fff;
+      border: 2px dashed #b8c3ba;
+    }
+
+    .step.stopped {
+      color: var(--vermelho);
+      font-weight: 700;
+    }
+
+    .step.stopped .step-dot {
+      color: #fff;
+      background: var(--vermelho);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .data-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 18px;
+      margin: 0;
+    }
+
+    .data-list dt {
+      color: var(--suave);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .data-list dd {
+      margin: 3px 0 0;
+      font-size: 13px;
+    }
+
+    .text-block {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--linha);
+    }
+
+    .text-block h3 {
+      margin: 0 0 5px;
+      color: var(--suave);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .text-block p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .qa {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--linha);
+      font-size: 13px;
+    }
+
+    .qa:last-child {
+      border-bottom: 0;
+    }
+
+    .qa-q {
+      color: #a5470f;
+      font-weight: 700;
+      white-space: pre-wrap;
+    }
+
+    .qa-a {
+      margin-top: 7px;
+      padding: 8px 10px;
+      background: #f6f8f5;
+      border-left: 3px solid var(--verde-borda);
+      white-space: pre-wrap;
+    }
+
+    .qa-meta {
+      margin-top: 4px;
+      color: var(--suave);
+      font-size: 11px;
+    }
+
+    .action-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--linha);
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .status-now {
+      display: grid;
+      gap: 8px;
+    }
+
+    .status-now .badge {
+      justify-self: start;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .status-now p {
+      margin: 0;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    .timeline {
+      margin: 0;
+      padding: 2px 0 0;
+      list-style: none;
+    }
+
+    .timeline li {
+      position: relative;
+      margin-left: 6px;
+      padding: 0 0 18px 20px;
+      border-left: 2px solid #e1e7e1;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 2px;
+      border-left-color: transparent;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      background: var(--tone, var(--verde));
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #cfd8d0;
+    }
+
+    .tl-title {
+      color: #34483a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tl-meta {
+      margin-top: 2px;
+      color: var(--suave);
+      font-size: 11px;
+    }
+
+    .tl-note {
+      margin-top: 6px;
+      padding: 7px 9px;
+      background: #f6f8f5;
+      border-left: 3px solid var(--verde-borda);
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .footer {
+      max-width: 1600px;
+      margin: auto;
+      padding: 12px 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #839087;
+      font-size: 11px;
+    }
+
+    .link-button {
+      padding: 0;
+      color: var(--azul);
+      background: none;
+      border: 0;
+      font-size: 11px;
+      text-decoration: underline;
+    }
+
+    .link-button.armed {
+      color: var(--vermelho);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 5;
+      max-width: calc(100vw - 36px);
+      padding: 11px 15px;
+      color: #fff;
+      background: #334d35;
+      border-left: 4px solid #c14a3e;
+      border-radius: 3px;
+      box-shadow: 0 4px 15px #0002;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(7px);
+      transition: .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 1100px) {
+      .dashboard-grid {
+        grid-template-columns: minmax(200px, .8fr) minmax(300px, 2fr);
+      }
+
+      .calendar-column {
+        grid-column: 1 / -1;
+      }
+
+      .report-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .masthead-inner {
+        min-height: 82px;
+        padding: 12px 14px;
+      }
+
+      .brand-logo {
+        width: 58px;
+        height: 45px;
+      }
+
+      .institution-label {
+        display: none;
+      }
+
+      .nav-inner {
+        padding: 0;
+      }
+
+      .nav-button {
+        padding: 0 12px;
+      }
+
+      .page {
+        padding: 12px;
+      }
+
+      .dashboard-grid,
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .data-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field input,
+      .field select,
+      .field textarea,
+      .toolbar input,
+      .toolbar select {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .welcome,
+      .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar input,
+      .toolbar select,
+      .toolbar-date {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .toolbar-date input {
+        flex: 1;
+      }
+
+      .form-footer {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <img class="brand-logo" src="image.png" alt="Logo da Fatec Taquaritinga" onerror="this.outerHTML='<span class=&quot;brand-logo brand-fallback&quot; aria-hidden=&quot;true&quot;>FATEC</span>'">
+        <div>
+          <h1 class="brand-name">REQUISITA</h1>
+          <p class="brand-subtitle">Sistema de Gestão de Solicitações</p>
+        </div>
+      </div>
+      <div class="institution-label">
+        <strong>FATEC TAQUARITINGA</strong>
+        Ambiente institucional demonstrativo
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Menu principal">
+    <div class="nav-inner">
+      <button class="nav-button" data-go="inicio" data-nav="inicio">⌂ INÍCIO</button>
+      <button class="nav-button" data-go="nova" data-nav="nova" data-roles="solicitante">＋ NOVA REQUISIÇÃO</button>
+      <button class="nav-button" data-go="solicitacoes" data-nav="solicitacoes">▤ <span id="navListLabel">SOLICITAÇÕES</span></button>
+      <button class="nav-button" data-go="catalogo" data-nav="catalogo">▦ CATÁLOGO</button>
+      <button class="nav-button" data-go="relatorios" data-nav="relatorios" data-roles="analise">▥ RELATÓRIOS</button>
+      <span class="nav-spacer"></span>
+      <label class="nav-user">Perfil
+        <select id="profileSelect" aria-label="Perfil de demonstração"></select>
+      </label>
+    </div>
+  </nav>
+
+  <main class="page">
+    <p class="breadcrumb">Fatec Taquaritinga &nbsp;›&nbsp; <strong id="breadcrumb">Início</strong></p>
+
+    <section class="screen" id="inicio">
+      <div class="dashboard-grid">
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel-head"><strong>♙ Perfil de demonstração</strong></div>
+            <div class="panel-body">
+              <p class="muted">Sem senha. Escolha quem está usando o sistema.</p>
+              <div class="profile-list" id="profileList"></div>
+              <button class="button" data-restore>Restaurar dados de demonstração</button>
+            </div>
+            <div class="panel-foot">Protótipo acadêmico — sem conexão com sistemas institucionais.</div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><strong>✓ Informações úteis</strong></div>
+            <div class="side-info" id="sideInfo"></div>
+          </section>
+        </aside>
+
+        <div class="stack">
+          <section class="welcome">
+            <div>
+              <h2 id="welcomeTitle">Olá</h2>
+              <p id="welcomeText"></p>
+            </div>
+            <button class="button button-primary" data-go="nova" data-roles="solicitante">＋ Nova requisição</button>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><strong>⚑ Pendências</strong><span class="count" id="pendingCount">0</span></div>
+            <div class="pending-list" id="pendingList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <strong>▤ Solicitações recentes</strong>
+              <button class="button" data-go="solicitacoes">Consultar todas →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Protocolo</th><th>Tipo</th><th>Descrição</th><th>Data</th><th>Situação</th></tr>
+                </thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="stack calendar-column">
+          <section class="panel">
+            <div class="panel-head"><strong>✎ Atalhos</strong></div>
+            <div class="panel-body quick-actions">
+              <button class="quick-action" data-go="nova" data-roles="solicitante">＋ Registrar uma nova requisição</button>
+              <button class="quick-action" data-go="solicitacoes" data-roles="solicitante">▤ Acompanhar minhas requisições</button>
+              <button class="quick-action" data-go="solicitacoes" data-roles="analise">▤ Abrir a fila de análise</button>
+              <button class="quick-action" data-go="solicitacoes" data-roles="atendimento">▤ Ver atendimentos</button>
+              <button class="quick-action" data-go="catalogo" data-roles="solicitante atendimento">▦ Consultar produtos e serviços</button>
+              <button class="quick-action" data-go="catalogo" data-roles="analise">▦ Gerenciar o catálogo</button>
+              <button class="quick-action" data-go="relatorios" data-roles="analise">▥ Ver relatórios</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <strong>▣ Calendário da unidade</strong>
+              <small>Novembro/2026</small>
+            </div>
+            <div class="panel-body calendar-list">
+              <div class="calendar-item"><span class="calendar-event">Atendimento administrativo</span><span class="calendar-date">06/11</span></div>
+              <div class="calendar-item"><span class="calendar-event">Reunião de planejamento</span><span class="calendar-date">13/11</span></div>
+              <div class="calendar-item"><span class="calendar-event">Feriado nacional</span><span class="calendar-date">20/11</span></div>
+              <div class="calendar-item"><span class="calendar-event">Encerramento do mês</span><span class="calendar-date">30/11</span></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="notice"><strong>Atenção:</strong> registrar uma requisição encaminha a necessidade para análise. Não representa aprovação, autorização de compra ou contratação.</div>
+    </section>
+
+    <section class="screen" id="nova">
+      <div class="page-heading">
+        <div>
+          <h1>Nova requisição</h1>
+          <p>Registre a necessidade para encaminhamento à equipe responsável.</p>
+        </div>
+        <button class="button" data-go="solicitacoes">← Minhas requisições</button>
+      </div>
+
+      <section class="panel form-panel">
+        <form id="requestForm">
+          <div class="form-section">
+            <div class="form-section-title">1. Classificação</div>
+            <div class="form-hint">Informe o tipo e a prioridade sugerida.</div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="requestCatalog">Item do catálogo</label>
+                <select id="requestCatalog"></select>
+              </div>
+              <div class="field">
+                <label for="requestType">Tipo de requisição *</label>
+                <select id="requestType" required>
+                  <option value="">Selecione</option>
+                  <option>Material</option>
+                  <option>Serviço</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="requestPriority">Prioridade sugerida</label>
+                <select id="requestPriority">
+                  <option>Normal</option>
+                  <option>Baixa</option>
+                  <option>Alta</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">2. Detalhes da necessidade</div>
+            <div class="form-hint">Forneça informações suficientes para a análise da equipe.</div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="requestTitle">Título ou resumo *</label>
+                <input id="requestTitle" maxlength="100" placeholder="Ex.: Reposição de material para sala de aula" required>
+              </div>
+              <div class="field full">
+                <label for="requestDescription">Descrição detalhada *</label>
+                <textarea id="requestDescription" maxlength="1000" placeholder="Descreva as características, quantidades ou especificações necessárias." required></textarea>
+              </div>
+              <div class="field full">
+                <label for="requestJustification">Justificativa *</label>
+                <textarea id="requestJustification" maxlength="1000" placeholder="Explique a relação da solicitação com as atividades da unidade." required></textarea>
+              </div>
+              <div class="field">
+                <label for="requestQuantity">Quantidade, se aplicável</label>
+                <input id="requestQuantity" type="number" min="1" step="1" placeholder="Ex.: 10">
+              </div>
+              <div class="field">
+                <label for="requestUnit">Unidade de medida</label>
+                <select id="requestUnit">
+                  <option value="">Selecione</option>
+                  <option>Unidade</option>
+                  <option>Pacote</option>
+                  <option>Resma</option>
+                  <option>Hora</option>
+                  <option>Solicitação</option>
+                  <option>Outro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="requestLocation">Local de entrega ou execução</label>
+                <input id="requestLocation" maxlength="80" placeholder="Ex.: Sala 12">
+              </div>
+              <div class="field">
+                <label for="requestDate">Data desejada, se pertinente</label>
+                <input id="requestDate" type="date">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="notice">O envio registra a solicitação para análise. Não significa aprovação automática nem autorização de compra ou contratação.</div>
+          </div>
+
+          <div class="form-footer">
+            <button class="button" type="reset">Limpar formulário</button>
+            <button class="button button-primary" type="submit">Enviar requisição</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section class="screen" id="solicitacoes">
+      <div class="page-heading">
+        <div>
+          <h1 id="listTitle">Solicitações</h1>
+        </div>
+        <button class="button button-primary" data-go="nova" data-roles="solicitante">＋ Nova requisição</button>
+      </div>
+      <div class="toolbar">
+        <input id="requestSearch" type="search" placeholder="Buscar por protocolo, solicitante ou descrição">
+        <select id="statusFilter" aria-label="Situação"></select>
+        <select id="typeFilter" aria-label="Tipo">
+          <option value="">Todos os tipos</option>
+          <option>Material</option>
+          <option>Serviço</option>
+        </select>
+        <select id="sectorFilter" aria-label="Setor" data-roles="analise atendimento"></select>
+        <label class="toolbar-date">De <input id="fromFilter" type="date"></label>
+        <label class="toolbar-date">até <input id="toFilter" type="date"></label>
+        <button class="button" id="clearFilters">Limpar</button>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table id="requestsTable">
+            <thead>
+              <tr><th>Protocolo</th><th class="col-requester">Solicitante</th><th>Tipo</th><th>Descrição</th><th>Registro</th><th>Setor</th><th>Situação</th></tr>
+            </thead>
+            <tbody id="requestsBody"></tbody>
+          </table>
+        </div>
+        <div class="panel-foot" id="requestsCount"></div>
+      </section>
+    </section>
+
+    <section class="screen" id="detalhe">
+      <div class="page-heading">
+        <div>
+          <h1 id="detailProtocol"></h1>
+          <p id="detailTitle"></p>
+        </div>
+        <button class="button" data-go="solicitacoes">← Voltar</button>
+      </div>
+
+      <div class="stepper-wrap"><ol class="stepper" id="detailStepper"></ol></div>
+
+      <div class="detail-grid">
+        <div class="stack">
+          <section class="panel" id="actionsPanel">
+            <div class="panel-head"><strong>Ações</strong></div>
+            <div class="panel-body" id="actionsBody"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><strong>Dados da requisição</strong></div>
+            <div class="panel-body" id="detailData"></div>
+          </section>
+
+          <section class="panel" id="complementPanel">
+            <div class="panel-head"><strong>Complementação</strong></div>
+            <div id="complementBody"></div>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head"><strong>Situação atual</strong></div>
+            <div class="panel-body status-now" id="detailStatus"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><strong>Histórico</strong><span class="count" id="historyCount">0</span></div>
+            <div class="panel-body"><ol class="timeline" id="detailHistory"></ol></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="catalogo">
+      <div class="page-heading">
+        <div>
+          <h1>Produtos e serviços</h1>
+          <p>Catálogo demonstrativo para padronização das solicitações.</p>
+        </div>
+        <button class="button button-primary" id="catalogNew" data-roles="analise">＋ Novo item</button>
+      </div>
+
+      <section class="panel form-panel" id="catalogFormPanel" hidden style="margin-bottom: 14px;">
+        <div class="panel-head"><strong id="catalogFormTitle">Novo item</strong></div>
+        <form id="catalogForm">
+          <div class="panel-body form-grid">
+            <div class="field full">
+              <label for="catName">Descrição *</label>
+              <input id="catName" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="catCategory">Categoria *</label>
+              <input id="catCategory" maxlength="60" list="categoryOptions" required>
+              <datalist id="categoryOptions"></datalist>
+            </div>
+            <div class="field">
+              <label for="catType">Tipo *</label>
+              <select id="catType" required>
+                <option>Material</option>
+                <option>Serviço</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="catUnit">Unidade *</label>
+              <select id="catUnit" required>
+                <option>Unidade</option>
+                <option>Pacote</option>
+                <option>Resma</option>
+                <option>Hora</option>
+                <option>Solicitação</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="button" type="button" id="catalogCancel">Fechar</button>
+            <button class="button button-primary" type="submit">Salvar item</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="toolbar">
+        <input id="catalogSearch" type="search" placeholder="Buscar produto, serviço ou código">
+        <select id="catalogTypeFilter" aria-label="Tipo">
+          <option value="">Todos os tipos</option>
+          <option>Material</option>
+          <option>Serviço</option>
+        </select>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Código</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Unidade</th><th>Status</th><th id="catalogActionHead"></th></tr></thead>
+            <tbody id="catalogBody"></tbody>
+          </table>
+        </div>
+        <div class="panel-foot">O catálogo não representa estoque, preços ou autorização de aquisição.</div>
+      </section>
+    </section>
+
+    <section class="screen" id="relatorios">
+      <div class="page-heading">
+        <div>
+          <h1>Relatórios</h1>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="toolbar-date">Registradas de <input id="reportFrom" type="date"></label>
+        <label class="toolbar-date">até <input id="reportTo" type="date"></label>
+        <button class="button" id="reportClear">Limpar</button>
+      </div>
+      <div class="report-cards" id="reportCards"></div>
+      <div class="report-grid">
+        <section class="panel">
+          <div class="panel-head"><strong>Por situação</strong></div>
+          <div class="panel-body bars" id="reportByStatus"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><strong>Por tipo</strong></div>
+          <div class="panel-body bars" id="reportByType"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><strong>Por setor de atendimento</strong></div>
+          <div class="panel-body bars" id="reportBySector"></div>
+        </section>
+      </div>
+      <div class="notice">Indicadores calculados a partir dos registros de demonstração. Não são dados oficiais.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>REQUISITA · Protótipo demonstrativo · Fatec Taquaritinga</span>
+    <button class="link-button" data-restore>Restaurar dados de demonstração</button>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "requisita:v2";
+
+    const PROFILES = {
+      solicitante: { name: "Marivaldo", label: "Solicitante" },
+      analise: { name: "Cláudia Ferreira", label: "Análise administrativa" },
+      atendimento: { name: "Jorge Almeida", label: "Atendimento" }
+    };
+
+    const SECTORS = ["Almoxarifado", "Manutenção", "Tecnologia da Informação"];
+
+    const STATUS = {
+      enviada: { label: "Enviada", tone: "wait", step: 1 },
+      analise: { label: "Em análise", tone: "analysis", step: 1 },
+      complementacao: { label: "Aguardando complementação", tone: "more", step: 2 },
+      encaminhada: { label: "Encaminhada", tone: "progress", step: 4 },
+      atendimento: { label: "Em atendimento", tone: "progress", step: 4 },
+      atendida: { label: "Atendida", tone: "done", step: 5 },
+      encerrada: { label: "Encerrada", tone: "closed", step: 6 },
+      indeferida: { label: "Indeferida", tone: "denied", end: true },
+      cancelada: { label: "Cancelada", tone: "cancel", end: true }
+    };
+
+    const GROUPS = {
+      aberto: { label: "Em aberto", statuses: ["enviada", "analise", "complementacao", "encaminhada", "atendimento"] },
+      encaminhadas: { label: "Encaminhadas e em atendimento", statuses: ["encaminhada", "atendimento"] },
+      concluidas: { label: "Concluídas", statuses: ["atendida", "encerrada"] },
+      interrompidas: { label: "Indeferidas e canceladas", statuses: ["indeferida", "cancelada"] }
+    };
+
+    const STEPS = ["Registro", "Análise", "Complementação", "Encaminhamento", "Atendimento", "Encerramento"];
+
+    const ACTIONS = {
+      analisar: { role: "analise", from: ["enviada"], to: "analise", label: "Iniciar análise", done: "Análise iniciada", note: "optional", noteLabel: "Observação" },
+      complementar: { role: "analise", from: ["analise"], to: "complementacao", label: "Pedir complementação", done: "Complementação solicitada", note: "required", noteLabel: "O que precisa ser informado" },
+      encaminhar: { role: "analise", from: ["analise"], to: "encaminhada", label: "Encaminhar para atendimento", done: "Encaminhada para atendimento", note: "optional", noteLabel: "Orientação para o atendimento", sector: true, primary: true },
+      indeferir: { role: "analise", from: ["enviada", "analise", "complementacao"], to: "indeferida", label: "Indeferir", done: "Indeferida", note: "required", noteLabel: "Motivo do indeferimento", danger: true },
+      responder: { role: "solicitante", own: true, from: ["complementacao"], to: "analise", label: "Responder complementação", done: "Complementação respondida", note: "required", noteLabel: "Resposta", primary: true, auto: true },
+      cancelar: { role: "solicitante", own: true, from: ["enviada", "analise", "complementacao"], to: "cancelada", label: "Cancelar requisição", done: "Cancelada pelo solicitante", note: "optional", noteLabel: "Motivo", danger: true, secondary: true },
+      iniciar: { role: "atendimento", from: ["encaminhada"], to: "atendimento", label: "Iniciar atendimento", done: "Atendimento iniciado", note: "optional", noteLabel: "Observação", primary: true },
+      concluir: { role: "atendimento", from: ["atendimento"], to: "atendida", label: "Marcar como atendida", done: "Atendimento concluído", note: "required", noteLabel: "O que foi feito", primary: true },
+      encerrar: { role: "atendimento", from: ["atendida"], to: "encerrada", label: "Encerrar requisição", done: "Requisição encerrada", note: "optional", noteLabel: "Observação", primary: true }
+    };
+
+    const EVENT_LABEL = { registrar: "Registrada e enviada para análise" };
+    Object.entries(ACTIONS).forEach(([key, action]) => { EVENT_LABEL[key] = action.done; });
+
+    const LIST_TITLE = {
+      solicitante: "Minhas requisições",
+      analise: "Fila de análise",
+      atendimento: "Atendimentos"
+    };
+
+    const WELCOME_TEXT = {
+      solicitante: "Registre e acompanhe suas requisições.",
+      analise: "Analise, peça complementação e encaminhe as requisições da unidade.",
+      atendimento: "Execute e conclua os atendimentos encaminhados."
+    };
+
+    const STATS = {
+      solicitante: [["Minhas requisições", ""], ["Em aberto", "g:aberto"], ["Aguardando você", "complementacao"], ["Concluídas", "g:concluidas"]],
+      analise: [["Aguardando análise", "enviada"], ["Em análise", "analise"], ["Em complementação", "complementacao"], ["Encaminhadas", "g:encaminhadas"]],
+      atendimento: [["A iniciar", "encaminhada"], ["Em atendimento", "atendimento"], ["Atendidas", "atendida"], ["Encerradas", "encerrada"]]
+    };
+
+    const SCREEN_ROLES = { nova: ["solicitante"], relatorios: ["analise"] };
+
+    const PAGE_NAMES = {
+      inicio: "Início",
+      nova: "Nova requisição",
+      catalogo: "Produtos e serviços",
+      relatorios: "Relatórios"
+    };
+
+    function buildSeed() {
+      const A = ["Cláudia Ferreira", "Análise administrativa"];
+      const T = ["Jorge Almeida", "Atendimento"];
+      const S = name => [name, "Solicitante"];
+      const ev = (at, action, from, to, [by, role], note = "", sector = "") => ({ at, action, from, to, by, role, note, sector });
+      const req = (data, history) => ({
+        area: "",
+        quantity: "",
+        unit: "",
+        location: "",
+        desiredDate: "",
+        priority: "Normal",
+        catalogCode: "",
+        ...data,
+        createdAt: history[0].at,
+        status: history[history.length - 1].to,
+        sector: [...history].reverse().find(item => item.sector)?.sector || "",
+        history
+      });
+
+      const requests = [
+        req({
+          protocol: "REQ-2026-0119", requester: "Marivaldo", area: "Coordenação de curso", type: "Serviço",
+          title: "Reparo em cadeiras", description: "Cadeiras com o assento solto.", justification: "Risco de acidente para os alunos durante as aulas.",
+          catalogCode: "SRV-002"
+        }, [
+          ev("2026-10-26T10:05", "registrar", null, "enviada", S("Marivaldo")),
+          ev("2026-10-27T09:40", "analisar", "enviada", "analise", A),
+          ev("2026-10-28T14:12", "complementar", "analise", "complementacao", A, "Informe a sala e quantas cadeiras precisam de reparo.")
+        ]),
+        req({
+          protocol: "REQ-2026-0122", requester: "Marivaldo", area: "Coordenação de curso", type: "Material",
+          title: "Pilhas AA para controles", description: "2 pacotes de pilhas AA para os controles dos projetores.", justification: "Controles sem carga nas salas do bloco A.",
+          quantity: 2, unit: "Pacote", catalogCode: "MAT-005"
+        }, [
+          ev("2026-10-27T08:30", "registrar", null, "enviada", S("Marivaldo")),
+          ev("2026-10-27T11:02", "cancelar", "enviada", "cancelada", S("Marivaldo"), "Pedido duplicado.")
+        ]),
+        req({
+          protocol: "REQ-2026-0125", requester: "Marivaldo", area: "Coordenação de curso", type: "Material",
+          title: "Marcadores para quadro branco", description: "20 marcadores, cores azul e preta.", justification: "Reposição para as salas de aula do período noturno.",
+          quantity: 20, unit: "Unidade", location: "Coordenação", catalogCode: "MAT-002"
+        }, [
+          ev("2026-10-29T09:15", "registrar", null, "enviada", S("Marivaldo")),
+          ev("2026-10-29T13:20", "analisar", "enviada", "analise", A),
+          ev("2026-10-29T16:45", "encaminhar", "analise", "encaminhada", A, "Item disponível no almoxarifado.", "Almoxarifado"),
+          ev("2026-10-30T08:10", "iniciar", "encaminhada", "atendimento", T),
+          ev("2026-10-30T10:30", "concluir", "atendimento", "atendida", T, "Entregues 20 marcadores na coordenação."),
+          ev("2026-10-30T10:35", "encerrar", "atendida", "encerrada", T)
+        ]),
+        req({
+          protocol: "REQ-2026-0128", requester: "Ricardo Lima", area: "Laboratório de informática", type: "Material",
+          title: "Cadeira ergonômica para o laboratório", description: "Cadeira nova com regulagem de altura.", justification: "Uso prolongado no laboratório 2.",
+          quantity: 1, unit: "Unidade", priority: "Baixa"
+        }, [
+          ev("2026-10-30T15:00", "registrar", null, "enviada", S("Ricardo Lima")),
+          ev("2026-10-31T09:00", "analisar", "enviada", "analise", A),
+          ev("2026-10-31T09:25", "indeferir", "analise", "indeferida", A, "Mobiliário novo depende de processo de compra, fora do escopo do REQUISITA.")
+        ]),
+        req({
+          protocol: "REQ-2026-0131", requester: "Juliana Prado", area: "Biblioteca", type: "Material",
+          title: "Cabo HDMI para a biblioteca", description: "Cabo HDMI de 3 metros.", justification: "Ligar o notebook à TV da sala de estudos.",
+          quantity: 1, unit: "Unidade", location: "Biblioteca", catalogCode: "MAT-003"
+        }, [
+          ev("2026-10-31T10:20", "registrar", null, "enviada", S("Juliana Prado")),
+          ev("2026-11-03T08:50", "analisar", "enviada", "analise", A),
+          ev("2026-11-03T09:10", "encaminhar", "analise", "encaminhada", A, "", "Almoxarifado"),
+          ev("2026-11-03T14:00", "iniciar", "encaminhada", "atendimento", T),
+          ev("2026-11-04T09:30", "concluir", "atendimento", "atendida", T, "Cabo entregue na biblioteca.")
+        ]),
+        req({
+          protocol: "REQ-2026-0136", requester: "Ricardo Lima", area: "Laboratório de informática", type: "Serviço",
+          title: "Instalação de software no laboratório 3", description: "Instalar IDE e banco de dados nos 30 computadores.", justification: "Aulas práticas de Banco de Dados a partir de 17/11.",
+          location: "Laboratório 3", desiredDate: "2026-11-16", priority: "Alta", catalogCode: "SRV-003"
+        }, [
+          ev("2026-11-03T11:00", "registrar", null, "enviada", S("Ricardo Lima")),
+          ev("2026-11-04T10:00", "analisar", "enviada", "analise", A),
+          ev("2026-11-04T10:30", "encaminhar", "analise", "encaminhada", A, "Instalar antes de 17/11.", "Tecnologia da Informação")
+        ]),
+        req({
+          protocol: "REQ-2026-0138", requester: "Marivaldo", area: "Coordenação de curso", type: "Serviço",
+          title: "Manutenção de projetor", description: "O projetor da sala 12 desliga após poucos minutos de uso.", justification: "Equipamento usado em todas as aulas noturnas.",
+          location: "Sala 12", priority: "Alta", catalogCode: "SRV-001"
+        }, [
+          ev("2026-11-04T08:40", "registrar", null, "enviada", S("Marivaldo")),
+          ev("2026-11-04T14:05", "analisar", "enviada", "analise", A),
+          ev("2026-11-05T09:20", "encaminhar", "analise", "encaminhada", A, "Verificar lâmpada e ventilação.", "Manutenção"),
+          ev("2026-11-06T15:00", "iniciar", "encaminhada", "atendimento", T, "Projetor retirado para avaliação.")
+        ]),
+        req({
+          protocol: "REQ-2026-0140", requester: "Ana Souza", area: "Secretaria acadêmica", type: "Material",
+          title: "Toner para impressora da secretaria", description: "1 toner compatível com a impressora da secretaria.", justification: "Impressão de declarações e históricos.",
+          quantity: 1, unit: "Unidade", location: "Secretaria", catalogCode: "MAT-004"
+        }, [
+          ev("2026-11-05T13:30", "registrar", null, "enviada", S("Ana Souza"))
+        ]),
+        req({
+          protocol: "REQ-2026-0142", requester: "Marivaldo", area: "Coordenação de curso", type: "Material",
+          title: "Resmas de papel A4", description: "10 resmas de papel A4 75 g/m².", justification: "Impressão das avaliações do fim do semestre.",
+          quantity: 10, unit: "Resma", location: "Coordenação", desiredDate: "2026-11-20", catalogCode: "MAT-001"
+        }, [
+          ev("2026-11-06T09:12", "registrar", null, "enviada", S("Marivaldo")),
+          ev("2026-11-07T10:30", "analisar", "enviada", "analise", A, "Verificando disponibilidade no almoxarifado.")
+        ]),
+        req({
+          protocol: "REQ-2026-0143", requester: "Ana Souza", area: "Secretaria acadêmica", type: "Serviço",
+          title: "Troca de lâmpadas no corredor B", description: "Três lâmpadas queimadas no corredor B.", justification: "Corredor escuro no período noturno.",
+          location: "Corredor B", catalogCode: "SRV-004"
+        }, [
+          ev("2026-11-10T19:05", "registrar", null, "enviada", S("Ana Souza"))
+        ])
+      ];
+
+      const catalog = [
+        ["MAT-001", "Resma de papel A4", "Material de escritório", "Material", "Resma", true],
+        ["MAT-002", "Marcador para quadro branco", "Material de escritório", "Material", "Unidade", true],
+        ["MAT-003", "Cabo HDMI", "Equipamentos", "Material", "Unidade", true],
+        ["MAT-004", "Toner para impressora", "Suprimentos de impressão", "Material", "Unidade", true],
+        ["MAT-005", "Pilha AA", "Material de consumo", "Material", "Pacote", true],
+        ["MAT-006", "Papel sulfite colorido", "Material de escritório", "Material", "Pacote", false],
+        ["SRV-001", "Manutenção de projetor", "Manutenção", "Serviço", "Solicitação", true],
+        ["SRV-002", "Reparo de mobiliário", "Manutenção", "Serviço", "Solicitação", true],
+        ["SRV-003", "Instalação de software", "Tecnologia da Informação", "Serviço", "Solicitação", true],
+        ["SRV-004", "Troca de lâmpadas", "Manutenção", "Serviço", "Solicitação", true]
+      ].map(([code, name, category, type, unit, active]) => ({ code, name, category, type, unit, active }));
+
+      return { profile: "solicitante", requests, catalog };
+    }
+
+    const $ = id => document.getElementById(id);
+    const toastEl = $("toast");
+    let toastTimer;
+    let storageWarned = false;
+    let state = loadState();
+    let currentScreen = null;
+    let currentProtocol = null;
+    let selectedAction = null;
+    let catalogEditing = null;
+    let pendingPrefill = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          const valid = data && PROFILES[data.profile] &&
+            Array.isArray(data.requests) && Array.isArray(data.catalog) &&
+            data.requests.every(r => r && STATUS[r.status] && Array.isArray(r.history) && typeof r.protocol === "string");
+          if (valid) return data;
+        }
+      } catch (error) {}
+      return buildSeed();
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        if (!storageWarned) {
+          storageWarned = true;
+          showToast("Não foi possível salvar neste navegador. As mudanças valem só até recarregar.");
+        }
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    const normalize = value => String(value ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+    function pad(number) {
+      return String(number).padStart(2, "0");
+    }
+
+    function nowIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "—";
+      const [y, m, d] = iso.slice(0, 10).split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatDateTime(iso) {
+      return `${formatDate(iso)} ${iso.slice(11, 16)}`;
+    }
+
+    function badge(status) {
+      const info = STATUS[status];
+      return `<span class="badge badge-${info.tone}">${escapeHtml(info.label)}</span>`;
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+    }
+
+    function profile() {
+      return PROFILES[state.profile];
+    }
+
+    function findRequest(protocol) {
+      return state.requests.find(r => r.protocol === protocol);
+    }
+
+    function findItem(code) {
+      return state.catalog.find(item => item.code === code);
+    }
+
+    function visibleRequests() {
+      const p = state.profile;
+      let list = state.requests;
+      if (p === "solicitante") list = list.filter(r => r.requester === PROFILES.solicitante.name);
+      if (p === "atendimento") list = list.filter(r => r.sector && ["encaminhada", "atendimento", "atendida", "encerrada"].includes(r.status));
+      return [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.protocol.localeCompare(a.protocol));
+    }
+
+    function allowedActions(request) {
+      const p = state.profile;
+      return Object.keys(ACTIONS).filter(key => {
+        const action = ACTIONS[key];
+        return action.role === p &&
+          action.from.includes(request.status) &&
+          (!action.own || request.requester === PROFILES[p].name);
+      });
+    }
+
+    function transition(request, key, note, sector) {
+      const action = ACTIONS[key];
+      if (!action || !allowedActions(request).includes(key)) return "Ação não permitida para este perfil nesta situação.";
+      const text = (note || "").trim();
+      if (action.note === "required" && !text) return `Preencha: ${action.noteLabel.toLowerCase()}.`;
+      if (action.sector && !SECTORS.includes(sector)) return "Selecione o setor de atendimento.";
+      request.history.push({
+        at: nowIso(),
+        action: key,
+        from: request.status,
+        to: action.to,
+        by: profile().name,
+        role: profile().label,
+        note: text,
+        sector: action.sector ? sector : ""
+      });
+      request.status = action.to;
+      if (action.sector) request.sector = sector;
+      save();
+      return null;
+    }
+
+    function nextProtocol() {
+      const year = new Date().getFullYear();
+      const prefix = `REQ-${year}-`;
+      const highest = state.requests
+        .filter(r => r.protocol.startsWith(prefix))
+        .reduce((max, r) => Math.max(max, parseInt(r.protocol.slice(prefix.length), 10) || 0), 0);
+      return prefix + String(highest + 1).padStart(4, "0");
+    }
+
+    function matchesStatus(status, filter) {
+      if (!filter) return true;
+      if (filter.startsWith("g:")) return GROUPS[filter.slice(2)].statuses.includes(status);
+      return status === filter;
+    }
+
+    function inPeriod(request, from, to) {
+      const day = request.createdAt.slice(0, 10);
+      return (!from || day >= from) && (!to || day <= to);
+    }
+
+    function go(hash) {
+      if (location.hash === `#${hash}`) route();
+      else location.hash = hash;
+    }
+
+    function redirectHome() {
+      history.replaceState(null, "", "#inicio");
+      route();
+    }
+
+    function route() {
+      const [screen = "inicio", rawParam] = location.hash.slice(1).split("/");
+      const param = rawParam ? decodeURIComponent(rawParam) : null;
+      const target = $(screen) && $(screen).classList.contains("screen") ? screen : "inicio";
+
+      if (SCREEN_ROLES[target] && !SCREEN_ROLES[target].includes(state.profile)) return redirectHome();
+
+      if (target === "detalhe") {
+        const request = param && visibleRequests().find(r => r.protocol === param);
+        if (!request) return redirectHome();
+        if (currentProtocol !== param) selectedAction = null;
+        currentProtocol = param;
+      } else {
+        currentProtocol = null;
+        selectedAction = null;
+      }
+
+      const changed = currentScreen !== target;
+      currentScreen = target;
+      document.querySelectorAll(".screen").forEach(el => el.classList.toggle("active", el.id === target));
+      const navKey = target === "detalhe" ? "solicitacoes" : target;
+      document.querySelectorAll(".nav-button").forEach(el => el.classList.toggle("active", el.dataset.nav === navKey));
+
+      const listName = LIST_TITLE[state.profile];
+      $("breadcrumb").textContent = target === "detalhe" ? `${listName} › ${param}` :
+        target === "solicitacoes" ? listName : PAGE_NAMES[target];
+
+      renderCurrent();
+      if (changed) window.scrollTo({ top: 0 });
+    }
+
+    function renderCurrent() {
+      ({
+        inicio: renderHome,
+        nova: renderNew,
+        solicitacoes: renderList,
+        detalhe: renderDetail,
+        catalogo: renderCatalog,
+        relatorios: renderReports
+      })[currentScreen]();
+    }
+
+    function applyProfile() {
+      const p = state.profile;
+      document.querySelectorAll("[data-roles]").forEach(el => {
+        el.hidden = !el.dataset.roles.split(" ").includes(p);
+      });
+      $("profileSelect").value = p;
+      $("navListLabel").textContent = LIST_TITLE[p].toUpperCase();
+    }
+
+    function setProfile(key) {
+      if (!PROFILES[key] || key === state.profile) return;
+      state.profile = key;
+      save();
+      clearListFilters();
+      catalogEditing = null;
+      applyProfile();
+      route();
+      showToast(`Perfil: ${PROFILES[key].label} (${PROFILES[key].name}).`);
+    }
+
+    function restoreDemo() {
+      const keepProfile = state.profile;
+      state = buildSeed();
+      state.profile = keepProfile;
+      save();
+      clearListFilters();
+      $("requestForm").reset();
+      catalogEditing = null;
+      applyProfile();
+      redirectHome();
+      showToast("Dados de demonstração restaurados.");
+    }
+
+    function renderHome() {
+      const p = state.profile;
+      const me = profile();
+      const list = visibleRequests();
+
+      $("welcomeTitle").textContent = `Olá, ${me.name}`;
+      $("welcomeText").textContent = WELCOME_TEXT[p];
+
+      $("profileList").innerHTML = Object.entries(PROFILES).map(([key, item]) => `
+        <button class="profile-option${key === p ? " active" : ""}" data-profile="${key}" aria-pressed="${key === p}">
+          ${escapeHtml(item.label)}<small>${escapeHtml(item.name)}</small>
+        </button>
+      `).join("");
+
+      const open = list.filter(r => GROUPS.aberto.statuses.includes(r.status)).length;
+      $("sideInfo").innerHTML = `
+        <div class="side-info-row">› <strong>Perfil:</strong> ${escapeHtml(me.label)}</div>
+        <div class="side-info-row">› <strong>Em aberto:</strong> ${open}</div>
+        <div class="side-info-row">› <strong>Unidade:</strong> Fatec Taquaritinga</div>
+        <div class="side-info-row">› O registro inicia uma análise; não autoriza compra ou contratação.</div>
+      `;
+
+      const pending = list
+        .map(r => ({ r, next: allowedActions(r).filter(k => !ACTIONS[k].secondary) }))
+        .filter(item => item.next.length)
+        .sort((a, b) => a.r.createdAt.localeCompare(b.r.createdAt));
+      $("pendingCount").textContent = pending.length;
+      $("pendingList").innerHTML = pending.length ? pending.map(({ r, next }) => `
+        <button class="pending-item" data-open="${escapeHtml(r.protocol)}">
+          <span class="protocol">${escapeHtml(r.protocol)}</span>
+          <span class="pending-title">${escapeHtml(r.title)}</span>
+          <span class="next">${escapeHtml(ACTIONS[next.find(k => ACTIONS[k].primary) || next[0]].label)} →</span>
+        </button>
+      `).join("") : `<div class="empty">Nada pendente.</div>`;
+
+      $("recentBody").innerHTML = list.slice(0, 5).map(r => `
+        <tr data-open="${escapeHtml(r.protocol)}">
+          <td class="protocol">${escapeHtml(r.protocol)}</td>
+          <td>${escapeHtml(r.type)}</td>
+          <td>${escapeHtml(r.title)}</td>
+          <td class="nowrap">${formatDate(r.createdAt)}</td>
+          <td>${badge(r.status)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" class="empty">Nenhuma requisição.</td></tr>`;
+
+      $("stats").innerHTML = STATS[p].map(([label, filter]) => `
+        <button class="stat" data-stat="${filter}">
+          <div class="stat-label">${escapeHtml(label)}</div>
+          <div class="stat-number">${list.filter(r => matchesStatus(r.status, filter)).length}</div>
+        </button>
+      `).join("");
+    }
+
+    function catalogOptions(selected) {
+      const active = state.catalog.filter(item => item.active);
+      return `<option value="">Nenhum (descrever livremente)</option>` + active.map(item =>
+        `<option value="${escapeHtml(item.code)}"${item.code === selected ? " selected" : ""}>${escapeHtml(item.code)} · ${escapeHtml(item.name)}</option>`
+      ).join("");
+    }
+
+    function renderNew() {
+      const select = $("requestCatalog");
+      const current = pendingPrefill || select.value;
+      select.innerHTML = catalogOptions(current);
+      $("requestDate").min = nowIso().slice(0, 10);
+      if (pendingPrefill) {
+        applyCatalogItem(pendingPrefill, true);
+        pendingPrefill = null;
+      }
+    }
+
+    function applyCatalogItem(code, overwriteTitle) {
+      const item = findItem(code);
+      if (!item) return;
+      $("requestType").value = item.type;
+      const unit = $("requestUnit");
+      if ([...unit.options].some(option => option.value === item.unit)) unit.value = item.unit;
+      if (overwriteTitle || !$("requestTitle").value.trim()) $("requestTitle").value = item.name;
+    }
+
+    function fillSelect(select, firstLabel, options) {
+      const value = select.value;
+      select.innerHTML = `<option value="">${escapeHtml(firstLabel)}</option>` + options.map(([v, label]) =>
+        `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`
+      ).join("");
+      select.value = value;
+    }
+
+    function clearListFilters() {
+      ["requestSearch", "statusFilter", "typeFilter", "sectorFilter", "fromFilter", "toFilter"].forEach(id => { $(id).value = ""; });
+    }
+
+    function renderList() {
+      const p = state.profile;
+      $("listTitle").textContent = LIST_TITLE[p];
+      $("requestsTable").classList.toggle("hide-requester", p === "solicitante");
+
+      const q = normalize($("requestSearch").value);
+      const status = $("statusFilter").value;
+      const type = $("typeFilter").value;
+      const sector = p === "solicitante" ? "" : $("sectorFilter").value;
+      let from = $("fromFilter").value;
+      let to = $("toFilter").value;
+      if (from && to && from > to) [from, to] = [to, from];
+
+      const all = visibleRequests();
+      const rows = all.filter(r =>
+        (!q || normalize([r.protocol, r.requester, r.title, r.description].join(" ")).includes(q)) &&
+        matchesStatus(r.status, status) &&
+        (!type || r.type === type) &&
+        (!sector || r.sector === sector) &&
+        inPeriod(r, from, to)
+      );
+
+      $("requestsBody").innerHTML = rows.map(r => `
+        <tr data-open="${escapeHtml(r.protocol)}">
+          <td class="protocol">${escapeHtml(r.protocol)}</td>
+          <td class="col-requester">${escapeHtml(r.requester)}</td>
+          <td>${escapeHtml(r.type)}</td>
+          <td>${escapeHtml(r.title)}</td>
+          <td class="nowrap">${formatDate(r.createdAt)}</td>
+          <td>${escapeHtml(r.sector || "—")}</td>
+          <td>${badge(r.status)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" class="empty">Nenhuma requisição encontrada.</td></tr>`;
+
+      $("requestsCount").textContent = rows.length === all.length ?
+        `${all.length} ${all.length === 1 ? "requisição" : "requisições"}` :
+        `${rows.length} de ${all.length} requisições`;
+    }
+
+    function stepClasses(request) {
+      const usedComplement = request.history.some(h => h.action === "complementar");
+      let status = request.status;
+      let stopped = false;
+      if (STATUS[status].end) {
+        stopped = true;
+        status = request.history[request.history.length - 1].from || "enviada";
+      }
+      const current = STATUS[status].step;
+      return STEPS.map((label, index) => {
+        let cls = index < current ? "done" : index === current ? "current" : "todo";
+        if (index === 2 && cls === "done" && !usedComplement) cls = "skip";
+        if (stopped && index === current) cls = "stopped";
+        const text = stopped && index === current ? STATUS[request.status].label : label;
+        return { cls, text, index };
+      });
+    }
+
+    function renderDetail() {
+      const r = findRequest(currentProtocol);
+      const allowed = allowedActions(r);
+      if (selectedAction && !allowed.includes(selectedAction)) selectedAction = null;
+      if (!selectedAction) selectedAction = allowed.find(k => ACTIONS[k].auto) || null;
+
+      $("detailProtocol").textContent = r.protocol;
+      $("detailTitle").textContent = r.title;
+
+      $("detailStepper").innerHTML = stepClasses(r).map(step => `
+        <li class="step ${step.cls}">
+          <span class="step-dot">${step.cls === "done" ? "✓" : step.cls === "stopped" ? "✕" : step.cls === "skip" ? "–" : step.index + 1}</span>
+          ${escapeHtml(step.text)}
+        </li>
+      `).join("");
+
+      const item = r.catalogCode ? findItem(r.catalogCode) : null;
+      const fields = [
+        ["Solicitante", r.requester],
+        ["Área", r.area || "—"],
+        ["Tipo", r.type],
+        ["Prioridade sugerida", r.priority],
+        ["Item do catálogo", item ? `${item.code} · ${item.name}` : r.catalogCode || "—"],
+        ["Quantidade", r.quantity ? `${r.quantity}${r.unit ? " · " + r.unit : ""}` : "—"],
+        ["Local", r.location || "—"],
+        ["Data desejada", r.desiredDate ? formatDate(r.desiredDate) : "—"],
+        ["Registro", formatDateTime(r.createdAt)]
+      ];
+      $("detailData").innerHTML = `
+        <dl class="data-list">${fields.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>`).join("")}</dl>
+        <div class="text-block"><h3>Descrição</h3><p>${escapeHtml(r.description)}</p></div>
+        <div class="text-block"><h3>Justificativa</h3><p>${escapeHtml(r.justification)}</p></div>
+      `;
+
+      const exchanges = [];
+      r.history.forEach(h => {
+        if (h.action === "complementar") exchanges.push({ ask: h, answer: null });
+        if (h.action === "responder" && exchanges.length) exchanges[exchanges.length - 1].answer = h;
+      });
+      $("complementPanel").hidden = !exchanges.length;
+      $("complementBody").innerHTML = exchanges.map(({ ask, answer }) => `
+        <div class="qa">
+          <div class="qa-q">${escapeHtml(ask.note)}</div>
+          <div class="qa-meta">Pedido em ${formatDateTime(ask.at)} · ${escapeHtml(ask.by)}</div>
+          ${answer ? `<div class="qa-a">${escapeHtml(answer.note)}</div><div class="qa-meta">Respondido em ${formatDateTime(answer.at)} · ${escapeHtml(answer.by)}</div>` :
+          `<div class="qa-meta"><span class="badge badge-more">Aguardando resposta</span></div>`}
+        </div>
+      `).join("");
+
+      $("actionsPanel").hidden = !allowed.length;
+      if (allowed.length) {
+        const action = selectedAction && ACTIONS[selectedAction];
+        $("actionsBody").innerHTML = `
+          <div class="action-picks">
+            ${allowed.map(key => {
+              const a = ACTIONS[key];
+              const cls = a.danger ? "button-ghost-danger" : "";
+              return `<button class="button ${cls}${key === selectedAction ? " selected" : ""}" data-pick="${key}" aria-pressed="${key === selectedAction}">${escapeHtml(a.label)}</button>`;
+            }).join("")}
+          </div>
+          ${action ? `
+            <form class="action-form" id="actionForm">
+              ${selectedAction === "responder" && exchanges.length ? `<div class="notice">${escapeHtml(exchanges[exchanges.length - 1].ask.note)}</div>` : ""}
+              ${action.sector ? `
+                <div class="field">
+                  <label for="actionSector">Setor de atendimento *</label>
+                  <select id="actionSector" required>
+                    <option value="">Selecione</option>
+                    ${SECTORS.map(s => `<option>${escapeHtml(s)}</option>`).join("")}
+                  </select>
+                </div>` : ""}
+              <div class="field">
+                <label for="actionNote">${escapeHtml(action.noteLabel)}${action.note === "required" ? " *" : ""}</label>
+                <textarea id="actionNote" maxlength="600"${action.note === "required" ? " required" : ""}></textarea>
+              </div>
+              ${action.sector ? `<div class="notice">Encaminhar não autoriza compra nem contratação.</div>` : ""}
+              <div class="action-buttons">
+                <button class="button" type="button" data-pick="">Fechar</button>
+                <button class="button ${action.danger ? "button-danger" : "button-primary"}" type="submit">${escapeHtml(action.danger ? "Confirmar: " + action.label.toLowerCase() : action.label)}</button>
+              </div>
+            </form>` : ""}
+        `;
+      }
+
+      const last = r.history[r.history.length - 1];
+      $("detailStatus").innerHTML = `
+        ${badge(r.status)}
+        <p>Desde ${formatDateTime(last.at)} · ${escapeHtml(last.by)}</p>
+        ${r.sector ? `<p>Setor: <strong>${escapeHtml(r.sector)}</strong></p>` : ""}
+      `;
+
+      $("historyCount").textContent = r.history.length;
+      $("detailHistory").innerHTML = r.history.map(h => `
+        <li class="tone-${STATUS[h.to].tone}">
+          <div class="tl-title">${escapeHtml(EVENT_LABEL[h.action] || h.action)}</div>
+          <div class="tl-meta">${formatDateTime(h.at)} · ${escapeHtml(h.by)} (${escapeHtml(h.role)})</div>
+          <div class="tl-meta">${h.from ? `${escapeHtml(STATUS[h.from].label)} → ` : ""}${escapeHtml(STATUS[h.to].label)}${h.sector ? ` · ${escapeHtml(h.sector)}` : ""}</div>
+          ${h.note ? `<div class="tl-note">${escapeHtml(h.note)}</div>` : ""}
+        </li>
+      `).join("");
+    }
+
+    function renderCatalog() {
+      const admin = state.profile === "analise";
+      const requester = state.profile === "solicitante";
+      const q = normalize($("catalogSearch").value);
+      const type = $("catalogTypeFilter").value;
+
+      const rows = state.catalog
+        .filter(item => admin || item.active)
+        .filter(item => (!type || item.type === type) && (!q || normalize([item.code, item.name, item.category].join(" ")).includes(q)))
+        .sort((a, b) => a.code.localeCompare(b.code));
+
+      $("catalogActionHead").textContent = admin || requester ? "Ação" : "";
+      $("catalogBody").innerHTML = rows.map(item => `
+        <tr>
+          <td class="protocol">${escapeHtml(item.code)}</td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.category)}</td>
+          <td>${escapeHtml(item.type)}</td>
+          <td>${escapeHtml(item.unit)}</td>
+          <td><span class="badge ${item.active ? "badge-active" : "badge-inactive"}">${item.active ? "Ativo" : "Inativo"}</span></td>
+          <td>
+            <div class="row-actions">
+              ${admin ? `
+                <button class="button button-small" data-cat-edit="${escapeHtml(item.code)}">Editar</button>
+                <button class="button button-small${item.active ? " button-ghost-danger" : ""}" data-cat-toggle="${escapeHtml(item.code)}">${item.active ? "Inativar" : "Ativar"}</button>` : ""}
+              ${requester ? `<button class="button button-small button-primary" data-cat-request="${escapeHtml(item.code)}">Solicitar</button>` : ""}
+            </div>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" class="empty">Nenhum item encontrado.</td></tr>`;
+
+      $("categoryOptions").innerHTML = [...new Set(state.catalog.map(item => item.category))]
+        .map(c => `<option value="${escapeHtml(c)}">`).join("");
+
+      const panel = $("catalogFormPanel");
+      panel.hidden = !admin || !catalogEditing;
+    }
+
+    function openCatalogForm(code) {
+      catalogEditing = code || "new";
+      const item = code ? findItem(code) : null;
+      $("catalogFormTitle").textContent = item ? `Editar ${item.code}` : "Novo item";
+      $("catName").value = item ? item.name : "";
+      $("catCategory").value = item ? item.category : "";
+      $("catType").value = item ? item.type : "Material";
+      $("catUnit").value = item ? item.unit : "Unidade";
+      renderCatalog();
+      $("catName").focus();
+    }
+
+    function nextCatalogCode(type) {
+      const prefix = type === "Serviço" ? "SRV-" : "MAT-";
+      const highest = state.catalog
+        .filter(item => item.code.startsWith(prefix))
+        .reduce((max, item) => Math.max(max, parseInt(item.code.slice(4), 10) || 0), 0);
+      return prefix + String(highest + 1).padStart(3, "0");
+    }
+
+    function bars(entries) {
+      const max = Math.max(1, ...entries.map(entry => entry[1]));
+      return entries.map(([label, count, tone]) => `
+        <div class="bar-row${tone ? " tone-" + tone : ""}">
+          <span>${escapeHtml(label)}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${(count / max) * 100}%"></span></span>
+          <strong>${count}</strong>
+        </div>
+      `).join("");
+    }
+
+    function renderReports() {
+      let from = $("reportFrom").value;
+      let to = $("reportTo").value;
+      if (from && to && from > to) [from, to] = [to, from];
+      const list = state.requests.filter(r => inPeriod(r, from, to));
+      const inGroup = key => list.filter(r => GROUPS[key].statuses.includes(r.status)).length;
+
+      const durations = list.map(r => {
+        const done = r.history.find(h => h.action === "concluir");
+        return done ? (new Date(done.at) - new Date(r.createdAt)) / 864e5 : null;
+      }).filter(value => value !== null);
+      const average = durations.length ?
+        `${(durations.reduce((a, b) => a + b, 0) / durations.length).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} dias` : "—";
+
+      $("reportCards").innerHTML = [
+        ["Total de requisições", list.length],
+        ["Em aberto", inGroup("aberto")],
+        ["Concluídas", inGroup("concluidas")],
+        ["Indeferidas e canceladas", inGroup("interrompidas")],
+        ["Tempo médio até o atendimento", average]
+      ].map(([label, value]) => `<article class="report-card"><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></article>`).join("");
+
+      $("reportByStatus").innerHTML = bars(Object.entries(STATUS).map(([key, info]) => [info.label, list.filter(r => r.status === key).length, info.tone]));
+      $("reportByType").innerHTML = bars(["Material", "Serviço"].map(type => [type, list.filter(r => r.type === type).length]));
+      $("reportBySector").innerHTML = bars(SECTORS.map(sector => [sector, list.filter(r => r.sector === sector).length]));
+    }
+
+    document.addEventListener("click", event => {
+      const restore = event.target.closest("[data-restore]");
+      if (restore) {
+        if (restore.dataset.armed) {
+          document.querySelectorAll("[data-restore]").forEach(disarmRestore);
+          restoreDemo();
+        } else {
+          restore.dataset.armed = "1";
+          restore.dataset.text = restore.textContent;
+          restore.textContent = "Clique de novo para confirmar";
+          restore.classList.add(restore.classList.contains("link-button") ? "armed" : "button-danger");
+          clearTimeout(restore._timer);
+          restore._timer = setTimeout(() => disarmRestore(restore), 4000);
+        }
+        return;
+      }
+
+      const profileButton = event.target.closest("[data-profile]");
+      if (profileButton) return setProfile(profileButton.dataset.profile);
+
+      const stat = event.target.closest("[data-stat]");
+      if (stat) {
+        clearListFilters();
+        $("statusFilter").value = stat.dataset.stat;
+        return go("solicitacoes");
+      }
+
+      const open = event.target.closest("[data-open]");
+      if (open) return go(`detalhe/${encodeURIComponent(open.dataset.open)}`);
+
+      const pick = event.target.closest("[data-pick]");
+      if (pick) {
+        selectedAction = pick.dataset.pick || null;
+        renderDetail();
+        if (selectedAction) $("actionNote")?.focus();
+        return;
+      }
+
+      const edit = event.target.closest("[data-cat-edit]");
+      if (edit) return openCatalogForm(edit.dataset.catEdit);
+
+      const toggle = event.target.closest("[data-cat-toggle]");
+      if (toggle) {
+        const item = findItem(toggle.dataset.catToggle);
+        if (item && state.profile === "analise") {
+          item.active = !item.active;
+          save();
+          renderCatalog();
+          showToast(`${item.code} ${item.active ? "ativado" : "inativado"}.`);
+        }
+        return;
+      }
+
+      const requestItem = event.target.closest("[data-cat-request]");
+      if (requestItem) {
+        $("requestForm").reset();
+        pendingPrefill = requestItem.dataset.catRequest;
+        return go("nova");
+      }
+
+      const nav = event.target.closest("[data-go]");
+      if (nav) return go(nav.dataset.go);
+    });
+
+    function disarmRestore(button) {
+      if (!button.dataset.armed) return;
+      clearTimeout(button._timer);
+      delete button.dataset.armed;
+      button.textContent = button.dataset.text;
+      button.classList.remove("armed", "button-danger");
+    }
+
+    document.addEventListener("submit", event => {
+      if (event.target.id !== "actionForm") return;
+      event.preventDefault();
+      const request = findRequest(currentProtocol);
+      const key = selectedAction;
+      const error = transition(request, key, $("actionNote").value, $("actionSector")?.value);
+      if (error) return showToast(error);
+      selectedAction = null;
+      showToast(`${request.protocol}: ${ACTIONS[key].done.toLowerCase()}.`);
+      renderDetail();
+    });
+
+    $("requestForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (state.profile !== "solicitante") return showToast("Somente o solicitante registra requisições.");
+
+      const value = id => $(id).value.trim();
+      const title = value("requestTitle");
+      const description = value("requestDescription");
+      const justification = value("requestJustification");
+      const type = value("requestType");
+      if (!title || !description || !justification || !type) return showToast("Preencha os campos obrigatórios.");
+
+      const quantity = value("requestQuantity");
+      if (quantity && !(Number.isInteger(Number(quantity)) && Number(quantity) >= 1)) return showToast("Quantidade deve ser um número inteiro a partir de 1.");
+
+      const createdAt = nowIso();
+      const me = profile();
+      const request = {
+        protocol: nextProtocol(),
+        requester: me.name,
+        area: "Coordenação de curso",
+        type,
+        title,
+        description,
+        justification,
+        quantity: quantity ? Number(quantity) : "",
+        unit: value("requestUnit"),
+        location: value("requestLocation"),
+        desiredDate: value("requestDate"),
+        priority: value("requestPriority"),
+        catalogCode: value("requestCatalog"),
+        createdAt,
+        status: "enviada",
+        sector: "",
+        history: [{ at: createdAt, action: "registrar", from: null, to: "enviada", by: me.name, role: me.label, note: "", sector: "" }]
+      };
+
+      state.requests.push(request);
+      save();
+      event.target.reset();
+      showToast(`Requisição ${request.protocol} registrada e enviada para análise.`);
+      go(`detalhe/${encodeURIComponent(request.protocol)}`);
+    });
+
+    $("requestCatalog").addEventListener("change", event => applyCatalogItem(event.target.value, false));
+
+    $("catalogForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (state.profile !== "analise") return;
+      const name = $("catName").value.trim();
+      const category = $("catCategory").value.trim();
+      const type = $("catType").value;
+      const unit = $("catUnit").value;
+      if (!name || !category) return showToast("Preencha descrição e categoria.");
+
+      let item = catalogEditing !== "new" ? findItem(catalogEditing) : null;
+      if (item) {
+        Object.assign(item, { name, category, type, unit });
+      } else {
+        item = { code: nextCatalogCode(type), name, category, type, unit, active: true };
+        state.catalog.push(item);
+      }
+      save();
+      catalogEditing = null;
+      renderCatalog();
+      showToast(`Item ${item.code} salvo.`);
+    });
+
+    $("catalogNew").addEventListener("click", () => openCatalogForm(null));
+    $("catalogCancel").addEventListener("click", () => {
+      catalogEditing = null;
+      renderCatalog();
+    });
+
+    $("profileSelect").addEventListener("change", event => setProfile(event.target.value));
+
+    ["requestSearch", "fromFilter", "toFilter"].forEach(id => $(id).addEventListener("input", renderList));
+    ["statusFilter", "typeFilter", "sectorFilter", "fromFilter", "toFilter"].forEach(id => $(id).addEventListener("change", renderList));
+    $("clearFilters").addEventListener("click", () => {
+      clearListFilters();
+      renderList();
+    });
+
+    $("catalogSearch").addEventListener("input", renderCatalog);
+    $("catalogTypeFilter").addEventListener("change", renderCatalog);
+
+    ["reportFrom", "reportTo"].forEach(id => $(id).addEventListener("change", renderReports));
+    $("reportClear").addEventListener("click", () => {
+      $("reportFrom").value = "";
+      $("reportTo").value = "";
+      renderReports();
+    });
+
+    $("profileSelect").innerHTML = Object.entries(PROFILES).map(([key, item]) =>
+      `<option value="${key}">${escapeHtml(item.label)} · ${escapeHtml(item.name)}</option>`
+    ).join("");
+
+    $("statusFilter").innerHTML = `<option value="">Todas as situações</option>` +
+      Object.entries(GROUPS).map(([key, group]) => `<option value="g:${key}">${escapeHtml(group.label)}</option>`).join("") +
+      Object.entries(STATUS).map(([key, info]) => `<option value="${key}">${escapeHtml(info.label)}</option>`).join("");
+
+    fillSelect($("sectorFilter"), "Todos os setores", SECTORS.map(s => [s, s]));
+
+    window.addEventListener("hashchange", route);
+    applyProfile();
+    route();
+  </script>
+</body>
+</html>
